@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APPAREL TECH STUDIO | アパレルOEM・ODM制作のプロフェッショナル</title>
+    <meta name="description" content="小ロット(50着〜)から量産まで対応可能なアパレルOEM・ODM企業。国内品質の縫製と柔軟な提案力で、ブランドの想いをカタチにします。">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Corporate Colors based on Reference */
+            --primary: #003366; /* Deep Navy */
+            --accent: #cc0000;  /* Corporate Red (Action/Passion) */
+            --text-main: #333333;
+            --text-light: #666666;
+            --bg-body: #ffffff;
+            --bg-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+
+        .font-serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+
+        .font-eng {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* --- SPA Transition --- */
+        .view-section {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .view-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Components --- */
+        .section-title {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--accent);
+        }
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .section-title span {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.1em;
+            margin-bottom: 5px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 40px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            background-color: var(--accent);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 0 auto;
+        }
+        @media (max-width: 640px) {
+            .chart-container { height: 300px; }
+        }
+
+        /* Anchor Offset for Sticky Header */
+        html { scroll-padding-top: 100px; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header (Corporate Style) -->
+    <header class="fixed w-full z-50 bg-white shadow-md transition-all duration-300">
+        <div class="container mx-auto px-6 h-24 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" onclick="router('home')" class="flex items-center gap-4 group">
+                <div class="flex flex-col">
+                    <h1 class="font-eng text-2xl font-bold text-[#003366] tracking-tighter leading-none">APPAREL TECH <span class="text-[#cc0000]">STUDIO</span></h1>
+                    <span class="text-[10px] text-gray-500 font-bold tracking-widest mt-1">株式会社アパレルテックスタジオ</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex h-full">
+                <a onclick="router('home')" class="flex items-center px-6 h-full text-sm font-bold text-gray-600 hover:text-[#003366] hover:bg-gray-50 transition border-b-4 border-transparent hover:border-[#cc0000] cursor-pointer">ホーム</a>
+                <a onclick="router('strength')" class="flex items-center px-6 h-full text-sm font-bold text-gray-600 hover:text-[#003366] hover:bg-gray-50 transition border-b-4 border-transparent hover:border-[#cc0000] cursor-pointer">選ばれる理由</a>
+                <a onclick="router('works')" class="flex items-center px-6 h-full text-sm font-bold text-gray-600 hover:text-[#003366] hover:bg-gray-50 transition border-b-4 border-transparent hover:border-[#cc0000] cursor-pointer">事業実績</a>
+                <a onclick="router('blog')" class="flex items-center px-6 h-full text-sm font-bold text-gray-600 hover:text-[#003366] hover:bg-gray-50 transition border-b-4 border-transparent hover:border-[#cc0000] cursor-pointer">企業コラム</a>
+                <a onclick="router('company')" class="flex items-center px-6 h-full text-sm font-bold text-gray-600 hover:text-[#003366] hover:bg-gray-50 transition border-b-4 border-transparent hover:border-[#cc0000] cursor-pointer">会社情報</a>
+                <div class="flex items-center ml-4">
+                    <a onclick="router('contact')" class="flex items-center justify-center px-6 py-3 bg-[#cc0000] text-white text-sm font-bold hover:bg-[#a30000] transition shadow-lg cursor-pointer">
+                        <i data-lucide="mail" size="16" class="mr-2"></i> お問い合わせ
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="lg:hidden text-[#003366]" onclick="toggleMenu()">
+                <i data-lucide="menu" size="32"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#003366] z-40 hidden flex flex-col items-center justify-center space-y-6 text-white transition-opacity duration-300">
+        <button class="absolute top-6 right-6 p-2" onclick="toggleMenu()"><i data-lucide="x" size="32"></i></button>
+        <a onclick="router('home'); toggleMenu()" class="text-xl font-bold tracking-widest border-b border-white/20 pb-2 w-64 text-center">HOME</a>
+        <a onclick="router('strength'); toggleMenu()" class="text-xl font-bold tracking-widest border-b border-white/20 pb-2 w-64 text-center">STRENGTH</a>
+        <a onclick="router('works'); toggleMenu()" class="text-xl font-bold tracking-widest border-b border-white/20 pb-2 w-64 text-center">WORKS</a>
+        <a onclick="router('blog'); toggleMenu()" class="text-xl font-bold tracking-widest border-b border-white/20 pb-2 w-64 text-center">COLUMN</a>
+        <a onclick="router('company'); toggleMenu()" class="text-xl font-bold tracking-widest border-b border-white/20 pb-2 w-64 text-center">COMPANY</a>
+        <a onclick="router('contact'); toggleMenu()" class="mt-8 px-10 py-3 bg-[#cc0000] text-white font-bold">CONTACT</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-24">
+
+        <!-- === VIEW: TOP PAGE === -->
+        <section id="home" class="view-section active">
+            
+            <!-- Hero Slider Area -->
+            <div class="relative h-[600px] lg:h-[700px] w-full bg-gray-900 overflow-hidden group">
+                <!-- Image -->
+                <img src="http://googleusercontent.com/image_generation_content/3" 
+                     alt="Factory" 
+                     class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition duration-[20s] ease-linear">
+                
+                <!-- Overlay Gradient -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#003366]/90 via-[#003366]/40 to-transparent"></div>
+                
+                <!-- Content -->
+                <div class="absolute inset-0 flex items-center">
+                    <div class="container mx-auto px-6 relative z-10">
+                        <div class="flex flex-col md:flex-row items-start md:items-end gap-8">
+                            <!-- Vertical Text (Japanese Style) -->
+                            <div class="hidden md:block writing-vertical-rl text-white/80 font-serif text-lg tracking-[0.5em] border-r border-white/30 pr-6 h-64">
+                                日本の技術を、世界の品質へ。
+                            </div>
+                            
+                            <div class="max-w-3xl text-white">
+                                <span class="inline-block py-1 px-4 border border-[#cc0000] bg-[#cc0000]/80 text-white text-xs font-bold tracking-widest mb-6">OEM / ODM SOLUTION</span>
+                                <h2 class="text-4xl md:text-6xl font-bold leading-tight mb-6 font-serif tracking-wide">
+                                    創造性を、<br>
+                                    <span class="text-white border-b-4 border-[#cc0000]">確かな技術</span>で<br>
+                                    カタチにする。
+                                </h2>
+                                <p class="text-base md:text-lg text-gray-200 mb-10 leading-relaxed font-light">
+                                    小ロット50着から量産まで対応。<br>
+                                    国内工場の緻密な品質管理と、デジタルのスピード感を融合。<br>
+                                    アパレルブランドの成長を支える、戦略的生産パートナー。
+                                </p>
+                                <a onclick="router('contact')" class="btn-primary cursor-pointer shadow-xl">
+                                    事業に関するお問い合わせ <i data-lucide="arrow-right" class="ml-2" size="18"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News Ticker -->
+                <div class="absolute bottom-0 w-full bg-white/95 backdrop-blur shadow-lg border-t border-gray-200">
+                    <div class="container mx-auto px-6 flex flex-col md:flex-row items-center h-auto md:h-16 py-4 md:py-0">
+                        <div class="bg-[#003366] text-white text-xs font-bold px-4 py-1 mr-6 mb-2 md:mb-0 whitespace-nowrap">NEWS</div>
+                        <div class="flex-grow overflow-hidden relative w-full">
+                             <div class="flex items-center gap-6 animate-marquee whitespace-nowrap text-sm text-gray-700">
+                                 <span class="text-gray-400 font-eng">2024.01.15</span>
+                                 <a onclick="router('blog')" class="hover:text-[#cc0000] cursor-pointer">【コラム】アパレルOEMで「小ロット」が敬遠される理由と、成功させるための価格戦略を公開しました。</a>
+                                 <span class="mx-4 text-gray-300">|</span>
+                                 <span class="text-gray-400 font-eng">2024.01.10</span>
+                                 <a onclick="router('blog')" class="hover:text-[#cc0000] cursor-pointer">2024年春夏向けの新作生地見本が入荷しました。</a>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Overview (Service) -->
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="section-title">
+                        <span>OUR BUSINESS</span>
+                        <h2>事業内容</h2>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="group relative h-80 overflow-hidden bg-gray-900 cursor-pointer shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1544652478-6653e09f1826?auto=format&fit=crop&q=80&w=800" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 p-8 w-full">
+                                <div class="border-l-4 border-[#cc0000] pl-4 mb-2">
+                                    <h3 class="text-2xl font-bold text-white font-serif">企画・提案</h3>
+                                    <span class="text-xs text-gray-300 font-eng tracking-widest">ODM SOLUTION</span>
+                                </div>
+                                <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0 mt-4">
+                                    トレンド分析から素材選定、パターンメイキングまで。ブランドの世界観を具現化するトータルプロデュース。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="group relative h-80 overflow-hidden bg-gray-900 cursor-pointer shadow-lg">
+                            <img src="http://googleusercontent.com/image_generation_content/3" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 p-8 w-full">
+                                <div class="border-l-4 border-[#cc0000] pl-4 mb-2">
+                                    <h3 class="text-2xl font-bold text-white font-serif">製造・生産</h3>
+                                    <span class="text-xs text-gray-300 font-eng tracking-widest">OEM MANUFACTURING</span>
+                                </div>
+                                <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0 mt-4">
+                                    小ロットから量産まで。国内提携工場の技術力と最新設備で、高品質な製品をスピーディーに生産。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="group relative h-80 overflow-hidden bg-gray-900 cursor-pointer shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1563162788-b76921319c4d?auto=format&fit=crop&q=80&w=800" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 p-8 w-full">
+                                <div class="border-l-4 border-[#cc0000] pl-4 mb-2">
+                                    <h3 class="text-2xl font-bold text-white font-serif">品質管理</h3>
+                                    <span class="text-xs text-gray-300 font-eng tracking-widest">QUALITY CONTROL</span>
+                                </div>
+                                <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0 mt-4">
+                                    第三者機関レベルの検品基準。B級品発生率0.1%以下を実現し、ブランドの信頼を守ります。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Strength (Technology) -->
+            <section class="py-24 bg-gray-50 border-t border-gray-200">
+                <div class="container mx-auto px-6">
+                    <div class="flex flex-col md:flex-row gap-16 items-center">
+                        <div class="md:w-1/2">
+                            <div class="section-title">
+                                <span>TECHNOLOGY & ADVANTAGE</span>
+                                <h2>選ばれる理由</h2>
+                            </div>
+                            <p class="text-lg text-gray-700 mb-8 leading-relaxed font-serif">
+                                私たちは、単なる「工場」ではありません。<br>
+                                ビジネスの成功を共有する「パートナー」です。
+                            </p>
+                            <p class="text-gray-600 mb-8 text-sm leading-loose">
+                                「コスト」だけを追求する海外生産や、「規模」を優先する大手商社とは一線を画します。
+                                徹底した国内品質、小回りの利く対応力、そしてビジネス視点での提案力。
+                                これらが融合することで、御社のブランド価値を最大化します。
+                            </p>
+                            <a onclick="router('strength')" class="text-[#003366] font-bold border-b border-[#003366] pb-1 hover:text-[#cc0000] hover:border-[#cc0000] transition inline-flex items-center">
+                                詳細な比較データを見る <i data-lucide="chevron-right" size="16" class="ml-2"></i>
+                            </a>
+                        </div>
+                        <div class="md:w-1/2 w-full">
+                            <div class="bg-white p-8 shadow-xl rounded-sm border-t-4 border-[#003366]">
+                                <h4 class="text-center font-bold text-gray-800 mb-6 font-serif">パフォーマンス比較分析</h4>
+                                <div class="chart-container">
+                                    <canvas id="homeRadarChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- === VIEW: STRENGTH & ANALYSIS === -->
+        <section id="strength" class="view-section">
+            <div class="bg-gray-50 py-24">
+                <div class="container mx-auto px-6">
+                    <div class="section-title text-center border-none pl-0">
+                        <span>COMPETITIVE ANALYSIS</span>
+                        <h2>競争優位性</h2>
+                        <div class="w-20 h-1 bg-[#cc0000] mx-auto mt-4"></div>
+                    </div>
+
+                    <!-- Comparison Table Design -->
+                    <div class="max-w-6xl mx-auto bg-white shadow-lg mt-12 border border-gray-200">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#003366] text-white">
+                                        <th class="p-6 font-serif text-lg w-1/4">比較項目</th>
+                                        <th class="p-6 text-center w-1/4 border-l border-white/20">海外工場<br><span class="text-xs font-normal opacity-70">コスト重視</span></th>
+                                        <th class="p-6 text-center w-1/4 border-l border-white/20">大手商社<br><span class="text-xs font-normal opacity-70">規模重視</span></th>
+                                        <th class="p-6 text-center w-1/4 border-l border-white/20 bg-[#cc0000]">
+                                            <span class="block text-xl font-bold">当社</span>
+                                            <span class="text-xs font-normal">APPAREL TECH</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-gray-700">
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <th class="p-6 bg-gray-100 font-bold">最小ロット (MOQ)</th>
+                                        <td class="p-6 text-center">300〜500着</td>
+                                        <td class="p-6 text-center">100着〜</td>
+                                        <td class="p-6 text-center bg-red-50 font-bold text-[#cc0000]">50着〜</td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <th class="p-6 bg-gray-100 font-bold">リードタイム</th>
+                                        <td class="p-6 text-center">1.5〜2ヶ月</td>
+                                        <td class="p-6 text-center">1〜1.5ヶ月</td>
+                                        <td class="p-6 text-center bg-red-50 font-bold text-[#cc0000]">最短3週間</td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <th class="p-6 bg-gray-100 font-bold">品質 (B級品率)</th>
+                                        <td class="p-6 text-center">〜3.0%</td>
+                                        <td class="p-6 text-center">〜1.0%</td>
+                                        <td class="p-6 text-center bg-red-50 font-bold text-[#cc0000]">0.1%以下</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <th class="p-6 bg-gray-100 font-bold">コミュニケーション</th>
+                                        <td class="p-6 text-center text-sm">言語の壁・時差あり</td>
+                                        <td class="p-6 text-center text-sm">担当制・レスポンス遅</td>
+                                        <td class="p-6 text-center bg-red-50 font-bold text-[#cc0000]">日本人専任・即レス</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-16 text-center">
+                         <a onclick="router('contact')" class="btn-primary cursor-pointer shadow-xl text-lg px-12 py-4">
+                            具体的な案件を相談する
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === VIEW: WORKS === -->
+        <section id="works" class="view-section">
+            <div class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="section-title">
+                        <span>PROJECTS</span>
+                        <h2>制作実績</h2>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="flex gap-4 mb-10 border-b border-gray-200 pb-4 overflow-x-auto">
+                        <button class="text-[#003366] font-bold border-b-2 border-[#003366] pb-4 px-4 whitespace-nowrap" onclick="filterWorks('all')">すべて</button>
+                        <button class="text-gray-500 hover:text-[#003366] pb-4 px-4 whitespace-nowrap transition" onclick="filterWorks('cutsew')">カットソー</button>
+                        <button class="text-gray-500 hover:text-[#003366] pb-4 px-4 whitespace-nowrap transition" onclick="filterWorks('woven')">布帛（シャツ・OP）</button>
+                        <button class="text-gray-500 hover:text-[#003366] pb-4 px-4 whitespace-nowrap transition" onclick="filterWorks('knit')">ニット</button>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Work Item 1 -->
+                        <div class="work-item group cursor-pointer" data-category="woven">
+                            <div class="overflow-hidden bg-gray-100 h-64 relative">
+                                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <div class="absolute bottom-0 left-0 bg-[#003366] text-white text-xs px-3 py-1">布帛</div>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="font-bold text-lg text-gray-800 group-hover:text-[#cc0000] transition">リネンシャツワンピース</h3>
+                                <p class="text-sm text-gray-500 mt-1">LOT: 100 / 納期: 1.5ヶ月</p>
+                            </div>
+                        </div>
+
+                        <!-- Work Item 2 -->
+                        <div class="work-item group cursor-pointer" data-category="cutsew">
+                            <div class="overflow-hidden bg-gray-100 h-64 relative">
+                                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <div class="absolute bottom-0 left-0 bg-[#003366] text-white text-xs px-3 py-1">カットソー</div>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="font-bold text-lg text-gray-800 group-hover:text-[#cc0000] transition">ヘビーウェイトTシャツ</h3>
+                                <p class="text-sm text-gray-500 mt-1">LOT: 300 / 納期: 1ヶ月</p>
+                            </div>
+                        </div>
+
+                         <!-- Work Item 3 -->
+                        <div class="work-item group cursor-pointer" data-category="knit">
+                            <div class="overflow-hidden bg-gray-100 h-64 relative">
+                                <img src="https://images.unsplash.com/photo-1624623278313-a930126a11c3?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <div class="absolute bottom-0 left-0 bg-[#003366] text-white text-xs px-3 py-1">ニット</div>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="font-bold text-lg text-gray-800 group-hover:text-[#cc0000] transition">ウール混カーディガン</h3>
+                                <p class="text-sm text-gray-500 mt-1">LOT: 80 / 納期: 3週間</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === VIEW: BLOG === -->
+        <section id="blog" class="view-section">
+            <div class="py-24 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <div class="section-title">
+                        <span>COLUMN & NEWS</span>
+                        <h2>企業コラム</h2>
+                    </div>
+
+                    <div class="space-y-6 max-w-4xl">
+                        <!-- Blog List Item -->
+                        <article class="bg-white p-6 md:p-8 shadow-sm border-l-4 border-transparent hover:border-[#cc0000] transition flex flex-col md:flex-row gap-6 cursor-pointer group" onclick="alert('記事詳細へ遷移')">
+                            <div class="md:w-1/4 h-40 md:h-auto bg-gray-200 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-105 transition">
+                            </div>
+                            <div class="md:w-3/4 flex flex-col justify-center">
+                                <div class="flex items-center gap-4 text-xs text-gray-500 mb-2">
+                                    <time class="font-eng">2024.01.15</time>
+                                    <span class="bg-gray-100 px-2 py-1">経営・戦略</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3 group-hover:text-[#003366] transition">アパレルOEMで「小ロット」が敬遠される理由と、成功させるための価格戦略</h3>
+                                <p class="text-sm text-gray-600 line-clamp-2">なぜ多くの工場は小ロットを嫌がるのか？在庫リスクを抑えながら利益を出すための具体的な発注テクニックを解説します。</p>
+                            </div>
+                        </article>
+
+                        <article class="bg-white p-6 md:p-8 shadow-sm border-l-4 border-transparent hover:border-[#cc0000] transition flex flex-col md:flex-row gap-6 cursor-pointer group" onclick="alert('記事詳細へ遷移')">
+                            <div class="md:w-1/4 h-40 md:h-auto bg-gray-200 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1512418490979-92798cec1380?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-105 transition">
+                            </div>
+                            <div class="md:w-3/4 flex flex-col justify-center">
+                                <div class="flex items-center gap-4 text-xs text-gray-500 mb-2">
+                                    <time class="font-eng">2024.01.10</time>
+                                    <span class="bg-gray-100 px-2 py-1">素材知識</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3 group-hover:text-[#003366] transition">失敗しない「生地選び」の基礎知識。混率によるメリット・デメリット</h3>
+                                <p class="text-sm text-gray-600 line-clamp-2">コットン、ポリエステル、リネン。それぞれの特性を理解して、デザインに最適な素材を選定する方法。</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === VIEW: COMPANY === -->
+        <section id="company" class="view-section">
+            <div class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="section-title">
+                        <span>CORPORATE PROFILE</span>
+                        <h2>会社情報</h2>
+                    </div>
+
+                    <div class="max-w-4xl border-t border-gray-200">
+                        <dl class="flex flex-col md:flex-row border-b border-gray-200 py-6">
+                            <dt class="md:w-1/4 font-bold text-gray-800 mb-2 md:mb-0 pl-4 border-l-4 border-gray-300">会社名</dt>
+                            <dd class="md:w-3/4 text-gray-600">株式会社アパレルテックスタジオ</dd>
+                        </dl>
+                        <dl class="flex flex-col md:flex-row border-b border-gray-200 py-6">
+                            <dt class="md:w-1/4 font-bold text-gray-800 mb-2 md:mb-0 pl-4 border-l-4 border-gray-300">所在地</dt>
+                            <dd class="md:w-3/4 text-gray-600">〒150-0000 東京都渋谷区神宮前 1-2-3 ファッションビル4F</dd>
+                        </dl>
+                        <dl class="flex flex-col md:flex-row border-b border-gray-200 py-6">
+                            <dt class="md:w-1/4 font-bold text-gray-800 mb-2 md:mb-0 pl-4 border-l-4 border-gray-300">代表者</dt>
+                            <dd class="md:w-3/4 text-gray-600">代表取締役 佐藤 健一</dd>
+                        </dl>
+                        <dl class="flex flex-col md:flex-row border-b border-gray-200 py-6">
+                            <dt class="md:w-1/4 font-bold text-gray-800 mb-2 md:mb-0 pl-4 border-l-4 border-gray-300">事業内容</dt>
+                            <dd class="md:w-3/4 text-gray-600">
+                                1. アパレル製品のOEM・ODM生産<br>
+                                2. 繊維製品の企画・製造・販売<br>
+                                3. ブランドコンサルティング
+                            </dd>
+                        </dl>
+                    </div>
+                    
+                    <div class="mt-12 h-80 bg-gray-100 flex items-center justify-center border border-gray-300">
+                        <span class="text-gray-400 font-bold">Google Maps Placeholder</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === VIEW: CONTACT === -->
+        <section id="contact" class="view-section">
+            <div class="py-24 bg-[#003366] text-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <span class="text-[#cc0000] font-bold tracking-widest text-sm font-eng">CONTACT</span>
+                        <h2 class="text-3xl font-bold mt-2">お問い合わせ</h2>
+                        <p class="text-gray-300 mt-4">お見積りやご相談など、お気軽にお問い合わせください。</p>
+                    </div>
+
+                    <div class="max-w-3xl mx-auto bg-white text-gray-800 p-8 md:p-12 shadow-2xl rounded-sm">
+                        <form onsubmit="event.preventDefault(); alert('送信完了（デモ）');">
+                             <div class="grid gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">会社名・貴店名 <span class="text-red-500">*</span></label>
+                                    <input type="text" required class="w-full border border-gray-300 p-3 focus:outline-none focus:border-[#003366] transition bg-gray-50" placeholder="株式会社〇〇">
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-bold mb-2">ご担当者名 <span class="text-red-500">*</span></label>
+                                        <input type="text" required class="w-full border border-gray-300 p-3 focus:outline-none focus:border-[#003366] transition bg-gray-50">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold mb-2">電話番号</label>
+                                        <input type="tel" class="w-full border border-gray-300 p-3 focus:outline-none focus:border-[#003366] transition bg-gray-50">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">メールアドレス <span class="text-red-500">*</span></label>
+                                    <input type="email" required class="w-full border border-gray-300 p-3 focus:outline-none focus:border-[#003366] transition bg-gray-50">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">お問い合わせ内容 <span class="text-red-500">*</span></label>
+                                    <textarea rows="5" required class="w-full border border-gray-300 p-3 focus:outline-none focus:border-[#003366] transition bg-gray-50"></textarea>
+                                </div>
+                             </div>
+                             <button type="submit" class="w-full bg-[#cc0000] text-white font-bold py-4 hover:bg-[#a30000] transition shadow-lg">
+                                 入力内容を確認する
+                             </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Fat Footer -->
+    <footer class="bg-[#1a1a1a] text-gray-400 py-16 border-t border-gray-800">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex flex-col mb-6">
+                    <span class="text-white text-xl font-bold font-eng tracking-tighter">APPAREL TECH STUDIO</span>
+                    <span class="text-xs mt-1">株式会社アパレルテックスタジオ</span>
+                </div>
+                <p class="text-xs leading-relaxed mb-6">
+                    〒150-0000<br>
+                    東京都渋谷区神宮前 1-2-3<br>
+                    ファッションビル4F<br>
+                    TEL: 03-0000-0000
+                </p>
+                <div class="flex gap-4">
+                    <a class="hover:text-white transition cursor-pointer"><i data-lucide="facebook" size="20"></i></a>
+                    <a class="hover:text-white transition cursor-pointer"><i data-lucide="twitter" size="20"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-4 text-sm border-l-2 border-[#cc0000] pl-3">事業内容</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a onclick="router('works')" class="hover:text-white cursor-pointer transition">OEM生産 (製造)</a></li>
+                    <li><a onclick="router('works')" class="hover:text-white cursor-pointer transition">ODM提案 (企画)</a></li>
+                    <li><a onclick="router('strength')" class="hover:text-white cursor-pointer transition">品質管理体制</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-4 text-sm border-l-2 border-[#cc0000] pl-3">企業情報</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a onclick="router('company')" class="hover:text-white cursor-pointer transition">会社概要</a></li>
+                    <li><a onclick="router('home')" class="hover:text-white cursor-pointer transition">トップメッセージ</a></li>
+                    <li><a onclick="router('blog')" class="hover:text-white cursor-pointer transition">ニュース・コラム</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4 text-sm border-l-2 border-[#cc0000] pl-3">お問い合わせ</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a onclick="router('contact')" class="hover:text-white cursor-pointer transition">お問い合わせフォーム</a></li>
+                    <li><a class="hover:text-white cursor-pointer transition">プライバシーポリシー</a></li>
+                    <li><a class="hover:text-white cursor-pointer transition">サイトマップ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-12 pt-8 border-t border-gray-800 text-center text-xs text-gray-600 font-eng">
+            &copy; APPAREL TECH STUDIO Co., Ltd. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Router
+        function router(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            if (viewId === 'home' || viewId === 'strength') {
+                setTimeout(initCharts, 100);
+            }
+        }
+
+        // Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Charts Logic
+        let chartInstance = null;
+        function initCharts() {
+            // Find context (Top page chart or Strength page chart)
+            const ctx1 = document.getElementById('homeRadarChart');
+            const ctx2 = document.getElementById('radarChart');
+            const targetCtx = ctx1 || ctx2;
+
+            if (!targetCtx) return;
+            // Simple check to avoid double init if using same ID or class logic
+            // For this demo, we'll just init if not existing on the active canvas
+            
+            // Note: In a real SPA, manage instances per canvas ID.
+            if (chartInstance) {
+                chartInstance.destroy();
+                chartInstance = null;
+            }
+
+            chartInstance = new Chart(targetCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['柔軟性 (MOQ)', '納期短縮', '品質管理', '提案力', 'コスト効率'],
+                    datasets: [
+                        {
+                            label: 'APPAREL TECH (当社)',
+                            data: [5, 5, 5, 5, 4],
+                            backgroundColor: 'rgba(0, 51, 102, 0.2)',
+                            borderColor: '#003366',
+                            pointBackgroundColor: '#003366',
+                            pointBorderColor: '#fff'
+                        },
+                        {
+                            label: '海外工場',
+                            data: [2, 2, 3, 2, 5],
+                            backgroundColor: 'rgba(204, 204, 204, 0.2)',
+                            borderColor: '#cccccc',
+                            pointBackgroundColor: '#cccccc',
+                            borderDash: [5, 5]
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#eee' },
+                            grid: { color: '#eee' },
+                            pointLabels: {
+                                font: { size: 12, family: "'Noto Sans JP'", weight: 'bold' },
+                                color: '#666'
+                            },
+                            ticks: { display: false, max: 5 }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Filter Logic
+        function filterWorks(category) {
+            const items = document.querySelectorAll('.work-item');
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Init Load
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.replace('#', '');
+            if(hash) router(hash); else router('home');
+        });
+    </script>
+</body>
+</html>
